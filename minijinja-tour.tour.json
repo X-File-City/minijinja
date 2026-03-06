@@ -1,0 +1,210 @@
+{
+  "id": "minijinja-onboarding",
+  "title": "MiniJinja Codebase Tour",
+  "description": "A guided walkthrough of the MiniJinja template engine — from workspace layout to the compiler pipeline and language bindings.",
+  "version": "1.0.0",
+  "steps": [
+    {
+      "id": "overview",
+      "title": "Welcome to MiniJinja",
+      "description": "MiniJinja is a powerful Jinja2-compatible template engine for Rust with minimal dependencies. The project is organized as a Cargo workspace with the core engine, a CLI, contributed extras, and bindings for Python, JavaScript, Go, and C.",
+      "colorMode": "fileTypes"
+    },
+    {
+      "id": "core-library",
+      "title": "Core Library",
+      "description": "The heart of the project lives in minijinja/src/. Key entry points are environment.rs (the main API surface), template.rs (compiled template representation), and lib.rs (public exports). Filters, functions, and tests provide the built-in template functionality.",
+      "focusDirectory": "minijinja/src",
+      "colorMode": "fileTypes",
+      "highlightLayers": [
+        {
+          "id": "entry-points",
+          "name": "API Entry Points",
+          "color": "#3b82f6",
+          "items": [
+            { "path": "minijinja/src/environment.rs", "type": "file" },
+            { "path": "minijinja/src/template.rs", "type": "file" },
+            { "path": "minijinja/src/lib.rs", "type": "file" }
+          ],
+          "opacity": 0.7,
+          "renderStrategy": "border"
+        },
+        {
+          "id": "builtins",
+          "name": "Built-in Filters, Functions & Tests",
+          "color": "#10b981",
+          "items": [
+            { "path": "minijinja/src/filters.rs", "type": "file" },
+            { "path": "minijinja/src/functions.rs", "type": "file" },
+            { "path": "minijinja/src/tests.rs", "type": "file" }
+          ],
+          "opacity": 0.7,
+          "renderStrategy": "border"
+        }
+      ]
+    },
+    {
+      "id": "compiler-pipeline",
+      "title": "Compiler Pipeline",
+      "description": "Templates go through a three-stage compilation pipeline: the lexer tokenizes source text, the parser builds an AST, and the code generator emits bytecode instructions. The tokens and AST modules define the intermediate representations.",
+      "focusDirectory": "minijinja/src/compiler",
+      "colorMode": "fileTypes",
+      "highlightLayers": [
+        {
+          "id": "pipeline-stages",
+          "name": "Lexer → Parser → Codegen",
+          "color": "#f59e0b",
+          "items": [
+            { "path": "minijinja/src/compiler/lexer.rs", "type": "file" },
+            { "path": "minijinja/src/compiler/parser.rs", "type": "file" },
+            { "path": "minijinja/src/compiler/codegen.rs", "type": "file" }
+          ],
+          "opacity": 0.7,
+          "renderStrategy": "border"
+        },
+        {
+          "id": "ir",
+          "name": "Intermediate Representations",
+          "color": "#8b5cf6",
+          "items": [
+            { "path": "minijinja/src/compiler/tokens.rs", "type": "file" },
+            { "path": "minijinja/src/compiler/ast.rs", "type": "file" },
+            { "path": "minijinja/src/compiler/instructions.rs", "type": "file" }
+          ],
+          "opacity": 0.7,
+          "renderStrategy": "border"
+        }
+      ]
+    },
+    {
+      "id": "virtual-machine",
+      "title": "Virtual Machine",
+      "description": "The VM interprets compiled bytecode. state.rs manages execution context, while specialized runtime objects handle loops, macros, closures, and modules. The context module resolves variable lookups during rendering.",
+      "focusDirectory": "minijinja/src/vm",
+      "colorMode": "fileTypes",
+      "highlightLayers": [
+        {
+          "id": "vm-core",
+          "name": "VM Core",
+          "color": "#ef4444",
+          "items": [
+            { "path": "minijinja/src/vm/mod.rs", "type": "file" },
+            { "path": "minijinja/src/vm/state.rs", "type": "file" },
+            { "path": "minijinja/src/vm/context.rs", "type": "file" }
+          ],
+          "opacity": 0.7,
+          "renderStrategy": "border"
+        },
+        {
+          "id": "runtime-objects",
+          "name": "Runtime Objects",
+          "color": "#ec4899",
+          "items": [
+            { "path": "minijinja/src/vm/loop_object.rs", "type": "file" },
+            { "path": "minijinja/src/vm/macro_object.rs", "type": "file" },
+            { "path": "minijinja/src/vm/closure_object.rs", "type": "file" },
+            { "path": "minijinja/src/vm/module_object.rs", "type": "file" }
+          ],
+          "opacity": 0.7,
+          "renderStrategy": "border"
+        }
+      ]
+    },
+    {
+      "id": "value-system",
+      "title": "Value System",
+      "description": "The value module defines MiniJinja's dynamic type system. The core Value enum supports primitives, sequences, maps, and custom objects. Serde integration (serialize/deserialize) allows seamless conversion between Rust types and template values. The object trait enables custom dynamic types.",
+      "focusDirectory": "minijinja/src/value",
+      "colorMode": "fileTypes",
+      "highlightLayers": [
+        {
+          "id": "value-core",
+          "name": "Value Core & Object Trait",
+          "color": "#06b6d4",
+          "items": [
+            { "path": "minijinja/src/value/mod.rs", "type": "file" },
+            { "path": "minijinja/src/value/object.rs", "type": "file" },
+            { "path": "minijinja/src/value/ops.rs", "type": "file" }
+          ],
+          "opacity": 0.7,
+          "renderStrategy": "border"
+        },
+        {
+          "id": "serde",
+          "name": "Serde Integration",
+          "color": "#84cc16",
+          "items": [
+            { "path": "minijinja/src/value/serialize.rs", "type": "file" },
+            { "path": "minijinja/src/value/deserialize.rs", "type": "file" }
+          ],
+          "opacity": 0.7,
+          "renderStrategy": "border"
+        }
+      ]
+    },
+    {
+      "id": "workspace-crates",
+      "title": "Workspace Crates",
+      "description": "Beyond the core library, the workspace includes companion crates: a full-featured CLI for rendering templates, contributed filters/functions, auto-reload support for development, and language bindings for Python (PyO3), JavaScript (WASM), Go, and C.",
+      "focusDirectory": "",
+      "colorMode": "fileTypes",
+      "highlightLayers": [
+        {
+          "id": "cli-contrib",
+          "name": "CLI & Contrib",
+          "color": "#f97316",
+          "items": [
+            { "path": "minijinja-cli", "type": "directory" },
+            { "path": "minijinja-contrib", "type": "directory" },
+            { "path": "minijinja-autoreload", "type": "directory" }
+          ],
+          "opacity": 0.7,
+          "renderStrategy": "border"
+        },
+        {
+          "id": "bindings",
+          "name": "Language Bindings",
+          "color": "#a855f7",
+          "items": [
+            { "path": "minijinja-py", "type": "directory" },
+            { "path": "minijinja-js", "type": "directory" },
+            { "path": "minijinja-go", "type": "directory" },
+            { "path": "minijinja-cabi", "type": "directory" }
+          ],
+          "opacity": 0.7,
+          "renderStrategy": "border"
+        }
+      ]
+    },
+    {
+      "id": "examples-and-tests",
+      "title": "Examples & Testing",
+      "description": "The examples/ directory contains dozens of self-contained demos covering common use cases. Tests use the insta snapshot framework — template inputs live in tests/inputs/ and expected outputs in tests/snapshots/. The benchmarks/ directory tracks performance.",
+      "focusDirectory": "",
+      "colorMode": "fileTypes",
+      "highlightLayers": [
+        {
+          "id": "examples",
+          "name": "Examples",
+          "color": "#14b8a6",
+          "items": [
+            { "path": "examples", "type": "directory" }
+          ],
+          "opacity": 0.7,
+          "renderStrategy": "border"
+        },
+        {
+          "id": "testing",
+          "name": "Tests & Benchmarks",
+          "color": "#f43f5e",
+          "items": [
+            { "path": "minijinja/tests", "type": "directory" },
+            { "path": "benchmarks", "type": "directory" }
+          ],
+          "opacity": 0.7,
+          "renderStrategy": "border"
+        }
+      ]
+    }
+  ]
+}
